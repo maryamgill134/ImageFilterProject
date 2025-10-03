@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Filtering & Shape Detection</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 35px;
+      text-align: center;
+      width: 750px;
+      box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      font-size: 28px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #f9f9f9;
+      letter-spacing: 1.5px;
+    }
+
+    input[type="file"] {
+      display: block;
+      margin: 18px auto;
+      padding: 12px;
+      background: #fff;
+      color: #333;
+      border-radius: 10px;
+      cursor: pointer;
+      border: none;
+      font-size: 15px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    input[type="file"]:hover { transform: scale(1.02); }
+
+    select {
+      width: 90%;
+      padding: 12px;
+      margin: 18px auto;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      background: #ffffff;
+      color: #333;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    select:hover { background: #f2f2f2; }
+
+    button {
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      color: #fff;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 8px 18px rgba(0,0,0,0.4);
+    }
+
+    .image-box {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .image-box div { text-align: center; }
+
+    img {
+      max-width: 320px;
+      border-radius: 15px;
+      box-shadow: 0px 8px 18px rgba(0,0,0,0.35);
+      transition: transform 0.3s;
+    }
+
+    img:hover { transform: scale(1.05); }
+
+    h3 {
+      margin: 12px 0;
+      font-size: 20px;
+      color: #ffedcc;
+    }
+
+    .filter-name {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #ffcc70;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🖼️ Image Filtering </h2>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="image" required>
+      
+      <label for="operation">Choose Operation:</label>
+      <select name="operation" required>
+     <option value="GaussianBlur">Choose Operation:</option>
+        <option value="GaussianBlur">Gaussian Blur</option>
+        <option value="MedianBlur">Median Blur</option>
+        <option value="BilateralFilter">Bilateral Filter</option>
+        <option value="Sharpening">Sharpening</option>
+        <option value="CannyEdgeDetection">Canny Edge Detection</option>
+        <option value="ThresholdImage">Threshold Image</option>
+        <option value="Bitwise_OP">Bitwise Operation</option>
+        <option value="Sobel">Sobel Edge Detection</option>
+        <option value="Laplacian">Laplacian Edge Detection</option>
+        <option value="Erosion">Erosion</option>
+        <option value="Dilation">Dilation</option>
+        <option value="MorphGradient">Morphological Gradient</option>
+        <option value="Invert">Invert Colors</option>
+        <option value="Sepia">Sepia Effect</option>
+        <option value="GrayScale">Gray Scale</option>
+      </select>
+      
+      <button type="submit">✨ Apply Filter</button>
+    </form>
+
+    {% if uploaded_image %}
+      <div class="image-box">
+        <div>
+          <h3>Original Image</h3>
+          <img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}" alt="Original Image">
+        </div>
+        <div>
+          <h3>Processed Image</h3>
+          <img src="{{ url_for('static', filename='uploads/' + processed_image) }}" alt="Processed Image">
+          <div class="filter-name">Applied Filter: {{ selected_filter }}</div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
